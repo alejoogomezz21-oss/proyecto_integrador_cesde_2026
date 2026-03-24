@@ -45,6 +45,21 @@ public class StudentRepositoryInMemory implements StudentRepository {
 
     @Override
     public boolean update(Student studentUpdate) {
+        if (studentUpdate == null || studentUpdate.getStudentId() == null) {
+            return false;
+        }
+        for (Student student : students) {
+            if (!student.getStudentId().equals(studentUpdate.getStudentId()) &&
+                    student.getDocumentNumber().equals(studentUpdate.getDocumentNumber())) {
+                return false;
+            }
+        }
+        for (int i = 0; i < students.size(); i++) {
+            if (students.get(i).getStudentId().equals(studentUpdate.getStudentId())) {
+                students.set(i, studentUpdate);
+                return true;
+            }
+        }
         return false;
     }
 

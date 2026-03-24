@@ -20,4 +20,6 @@ public interface TeacherRepository {
 
     Teacher findByDocumentNumber(String documentNumber);
     boolean existsByDocumentNumber(String documentNumber);
+
+    boolean existsById(Long teacherId);
 }
