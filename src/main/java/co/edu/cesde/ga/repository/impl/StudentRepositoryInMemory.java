@@ -106,4 +106,18 @@ public class StudentRepositoryInMemory implements StudentRepository {
         }
         return false;
     }
+
+    @Override
+    public boolean existsByDocumentNumber(String documentNumber) {
+        if (documentNumber == null || documentNumber.isBlank()) {
+            return false;
+        }
+
+        for (Student student : students) {
+            if (student.getDocumentNumber().equals(documentNumber)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

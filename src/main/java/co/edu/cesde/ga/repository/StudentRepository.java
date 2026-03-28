@@ -20,4 +20,6 @@ public interface StudentRepository {
     List<Student> findAll();
 
     boolean existsById(Long studentId);
+
+    boolean existsByDocumentNumber(String documentNumber);
 }
