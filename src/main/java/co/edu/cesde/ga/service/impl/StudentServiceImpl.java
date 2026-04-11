@@ -16,13 +16,13 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public Student create(Student student) {
-        if (isInvalidStudent(student) || studentRepository.existsByDocumentNumber(student.getDocumentNumber())){
-        return null;
+        if (isInvalidStudent(student) || studentRepository.existsByDocumentNumber(student.getDocumentNumber())) {
+            return null;
+        }
+        return studentRepository.create(student);
     }
-    return studentRepository.create(student);
-}
 
-private boolean isInvalidStudent(Student student){
+    private boolean isInvalidStudent(Student student) {
         return student == null
                 || !isNotBlank(student.getCode())
                 || !isNotBlank(student.getDocumentNumber())
@@ -30,11 +30,12 @@ private boolean isInvalidStudent(Student student){
                 || !isNotBlank(student.getLastName())
                 || student.getStatus() == null
                 || !isNotBlank(student.getBirthDate());
-}
+    }
 
-private boolean isNotBlank(String value){
+    private boolean isNotBlank(String value) {
         return value != null && !value.isBlank();
-}
+    }
+
     @Override
     public boolean delete(Long studentId) {
         if (studentId == null) {
@@ -51,16 +52,25 @@ private boolean isNotBlank(String value){
 
     @Override
     public boolean update(Student studentUpdate) {
-        return false;
+
+        if (studentUpdate == null || isInvalidStudent(studentUpdate) || studentUpdate.getStudentId() == null) {
+            return false;
+        }
+        return studentRepository.update(studentUpdate);
     }
 
     @Override
     public Student findById(Long studentId) {
-        return null;
+
+        if (studentId == null || studentId < 0L) {
+            return null;
+        }
+
+        return studentRepository.findById(studentId);
     }
 
     @Override
     public List<Student> findAll() {
-        return List.of();
+        return studentRepository.findAll();
     }
 }
